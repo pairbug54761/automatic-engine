@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToDo List</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: "Arial", "Meiryo", sans-serif;
+  background: linear-gradient(135deg, #fff1f6, #fce4ee);
+  color: #654b59;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: #d66b99;
+  font-size: 32px;
+  margin: 0 0 8px;
+}
+
+header p {
+  color: #a98294;
+  margin: 0;
+  font-size: 14px;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.panel {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #f5d6e3;
+  border-radius: 22px;
+  padding: 23px;
+  box-shadow: 0 7px 20px rgba(190, 116, 151, 0.10);
+}
+
+h2 {
+  color: #c75f8e;
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+h3 {
+  color: #bd6b91;
+  font-size: 16px;
+  margin: 18px 0 10px;
+}
+
+input, button {
+  font-family: inherit;
+}
+
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  border: 1px solid #efd0de;
+  background: #fffafd;
+  padding: 12px;
+  border-radius: 11px;
+  color: #654b59;
+  outline: none;
+  min-width: 0;
+}
+
+input:focus {
+  border-color: #dc8eaf;
+  box-shadow: 0 0 0 3px #fce7f0;
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 125px;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.input-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 11px;
+  background: #dc8eaf;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-btn:hover {
+  background: #cc7199;
+  transform: translateY(-1px);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.stat {
+  background: #fff2f7;
+  padding: 13px 5px;
+  border-radius: 13px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 22px;
+  color: #cf7099;
+}
+
+.stat span {
+  font-size: 11px;
+  color: #a98294;
+}
+
+.progress-area {
+  margin: 15px 0 20px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 11px;
+  border-radius: 20px;
+  background: #f8e4ed;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e8a2bf, #d36f9b);
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.streak {
+  background: #fff5e9;
+  color: #bd8753;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff9fc;
+  border: 1px solid #f5dce7;
+  border-radius: 13px;
+  padding: 12px;
+}
+
+.task.done {
+  opacity: 0.65;
+  background: #fff3f7;
+}
+
+.task.done .task-name {
+  text-decoration: line-through;
+}
+
+.task input[type="checkbox"] {
+  accent-color: #d77da4;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-name {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.task-meta {
+  font-size: 11px;
+  color: #ad8b9c;
+  margin-top: 5px;
+}
+
+.delete-btn {
+  border: none;
+  background: #fbe5ed;
+  color: #c66d91;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.empty {
+  text-align: center;
+  padding: 25px 10px;
+  color: #b99aaa;
+  font-size: 13px;
+}
+
+/* Garden */
+
+.garden-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.level-label {
+  font-size: 13px;
+  color: #a77b91;
+}
+
+.level-label strong {
+  color: #cc7098;
+  font-size: 19px;
+}
+
+.coin-box {
+  background: #fff4d9;
+  color: #b78b3c;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.coin-pulse {
+  animation: coinPulse 0.5s ease;
+}
+
+@keyframes coinPulse {
+  50% { transform: scale(1.15); }
+}
+
+.xp-track {
+  height: 9px;
+  border-radius: 20px;
+  background: #f7e5ed;
+  overflow: hidden;
+  margin: 9px 0 17px;
+}
+
+.xp-fill {
+  height: 100%;
+  width: 0%;
+  background: #d88caf;
+  transition: width 0.3s;
+}
+
+.garden-scene {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(#dff3f8 0%, #eff8ee 66%, #b8dba9 66%, #9bc98a 100%);
+  border: 1px solid #d6e9dc;
+  margin-bottom: 15px;
+}
+
+.sun {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 35px;
+}
+
+.cloud {
+  position: absolute;
+  top: 35px;
+  left: 25px;
+  font-size: 32px;
+  opacity: 0.85;
+}
+
+.garden-ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 34%;
+  background: #a8d393;
+}
+
+.garden-items {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  align-content: end;
+  gap: 12px;
+  padding: 20px 15px 35px;
+  z-index: 2;
+}
+
+.garden-item {
+  font-size: 38px;
+  animation: appear 0.4s ease;
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,0.12));
+}
+
+@keyframes appear {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.garden-message {
+  text-align: center;
+  color: #a77c91;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.shop {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.shop-item {
+  border: 1px solid #f0d8e3;
+  background: #fff9fc;
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.shop-emoji {
+  font-size: 27px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.shop-name {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.shop-price {
+  font-size: 11px;
+  color: #b28a9d;
+  margin: 5px 0;
+}
+
+.shop-item button {
+  border: none;
+  background: #e9a2bd;
+  color: white;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.shop-item button:disabled {
+  background: #d9cbd1;
+  cursor: not-allowed;
+}
+
+.collection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.collection-item {
+  background: #fff2f7;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+
+.collection-empty {
+  font-size: 12px;
+  color: #b99aaa;
+}
+
+.reward-popup {
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  background: white;
+  border: 2px solid #f1c3d5;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(180, 100, 140, 0.2);
+  z-index: 100;
+}
+
+.reward-popup.show {
+  animation: rewardPop 1.1s ease forwards;
+}
+
+.reward-star {
+  font-size: 27px;
+}
+
+.reward-main {
+  font-size: 25px;
+  font-weight: bold;
+  color: #d4779d;
+}
+
+@keyframes rewardPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  35% { transform: translate(-50%, -50%) scale(1); }
+  80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(0.9); }
+}
+
+.level-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(90, 60, 75, 0.25);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 110;
+}
+
+.level-popup.show {
+  display: flex;
+}
+
+.level-card {
+  background: white;
+  border-radius: 22px;
+  padding: 30px 40px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  animation: appear 0.3s ease;
+}
+
+.level-card h2 {
+  margin-bottom: 10px;
+}
+
+.level-card p {
+  color: #a98294;
+  font-size: 14px;
+}
+
+.level-card button {
+  border: none;
+  background: #dc8eaf;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 25px;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  body {
+    padding: 15px;
+  }
+
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 16px;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    gap: 5px;
+  }
+
+  .stat strong {
+    font-size: 19px;
+  }
+
+  .garden-scene {
+    min-height: 250px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>ToDo List</h1>
+  <p>今日も少しずつ、できることを増やしていこう。</p>
+</header>
+
+<main class="main-layout">
+
+<!-- ToDoエリア -->
+<section class="panel">
+  <h2>📝 ToDo List</h2>
+
+  <div class="input-row">
+    <input type="text" id="taskInput" placeholder="やることを入力">
+    <button class="primary-btn" onclick="addTask()">＋ 追加</button>
+  </div>
+
+  <div class="input-details">
+    <input type="date" id="dateInput">
+    <input type="text" id="placeInput" placeholder="場所（任意）">
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalCount">0</strong>
+      <span>すべて</span>
+    </div>
+    <div class="stat">
+      <strong id="doneCount">0</strong>
+      <span>完了</span>
+    </div>
+    <div class="stat">
+      <strong id="percentCount">0%</strong>
+      <span>達成率</span>
+    </div>
+  </div>
+
+  <div class="progress-area">
+    <div class="progress-label">
+      <span>今日の進み具合</span>
+      <strong id="progressText">0%</strong>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="streak">
+    🔥 連続達成日数：<strong id="streakCount">0</strong> 日
+  </div>
+
+  <h3>タスク一覧</h3>
+  <div class="task-list" id="taskList"></div>
+</section>
+
+<!-- Dream Gardenエリア -->
+<section class="panel">
+  <h2>🌷 Dream Garden</h2>
+
+  <div class="garden-top">
+    <div class="level-label">
+      LEVEL <strong id="levelText">1</strong>
+    </div>
+    <div class="coin-box" id="coinBox">
+      🪙 <span id="coinText">0</span>
+    </div>
+  </div>
+
+  <div class="xp-track">
+    <div class="xp-fill" id="xpFill"></div>
+  </div>
+
+  <div class="garden-scene">
+    <div class="sun">☀️</div>
+    <div class="cloud">☁️</div>
+    <div class="garden-ground"></div>
+    <div class="garden-items" id="gardenItems"></div>
+  </div>
+
+  <div class="garden-message">
+    タスクを達成して、あなただけの庭を育てよう！
+  </div>
+
+  <h3>🛍️ ガーデンショップ</h3>
+  <div class="shop" id="shop"></div>
+
+  <h3>🌼 コレクション</h3>
+  <div class="collection" id="collection"></div>
+</section>
+
+</main>
+</div>
+
+<!-- コイン獲得表示 -->
+<div class="reward-popup" id="rewardPopup">
+  <span class="reward-star">⭐</span>
+  <span class="reward-main">+10</span>
+</div>
+
+<!-- レベルアップ表示 -->
+<div class="level-popup" id="levelPopup">
+  <div class="level-card">
+    <h2>🎉 LEVEL UP!</h2>
+    <p id="levelMessage">新しいレベルになったよ！</p>
+    <button onclick="closeLevelPopup()">OK</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "dreamGardenTodo_v1";
+
+const shopItems = [
+  { id: "flower", name: "お花", emoji: "🌸", price: 20 },
+  { id: "tree", name: "木", emoji: "🌳", price: 40 },
+  { id: "bench", name: "ベンチ", emoji: "🪑", price: 50 },
+  { id: "house", name: "おうち", emoji: "🏡", price: 80 },
+  { id: "fountain", name: "噴水", emoji: "⛲", price: 100 },
+  { id: "butterfly", name: "ちょうちょ", emoji: "🦋", price: 30 }
+];
+
+let data = loadData();
+
+function defaultData() {
+  return {
+    tasks: [],
+    coins: 0,
+    xp: 0,
+    level: 1,
+    owned: [],
+    streak: 0,
+    lastCompletedDate: null
+  };
+}
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      return { ...defaultData(), ...parsed };
+    }
+  } catch (error) {
+    console.error("保存データを読み込めませんでした。", error);
+  }
+  return defaultData();
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function todayString() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const date = document.getElementById("dateInput");
+  const place = document.getElementById("placeInput");
+
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("やることを入力してね！");
+    return;
+  }
+
+  data.tasks.push({
+    id: Date.now() + Math.random(),
+    name: name,
+    date: date.value,
+    place: place.value.trim(),
+    completed: false,
+    everCompleted: false
+  });
+
+  input.value = "";
+  date.value = "";
+  place.value = "";
+
+  saveData();
+  render();
+}
+
+function toggleTask(id) {
+  const task = data.tasks.find(t => t.id === id);
+  if (!task) return;
+
+  task.completed = !task.completed;
+
+  if (task.completed && !task.everCompleted) {
+    task.everCompleted = true;
+    addReward();
+  }
+
+  updateStreak();
+  saveData();
+  render();
+}
+
+function deleteTask(id) {
+  data.tasks = data.tasks.filter(t => t.id !== id);
+  saveData();
+  render();
+}
+
+function addReward() {
+  data.coins += 10;
+  data.xp += 10;
+
+  showReward();
+  checkLevelUp();
+}
+
+function showReward() {
+  const popup = document.getElementById("rewardPopup");
+
+  popup.classList.remove("show");
+  void popup.offsetWidth;
+  popup.classList.add("show");
+
+  const coinBox = document.getElementById("coinBox");
+  coinBox.classList.remove("coin-pulse");
+  void coinBox.offsetWidth;
+  coinBox.classList.add("coin-pulse");
+}
+
+function checkLevelUp() {
+  const requiredXP = data.level * 50;
+
+  if (data.xp >= requiredXP) {
+    data.xp -= requiredXP;
+    data.level++;
+    showLevelPopup();
+  }
+}
+
+function showLevelPopup() {
+  document.getElementById("levelMessage").textContent =
+    `LEVEL ${data.level} になったよ！庭がどんどん成長していくよ！`;
+
+  document.getElementById("levelPopup").classList.add("show");
+}
+
+function closeLevelPopup() {
+  document.getElementById("levelPopup").classList.remove("show");
+}
+
+function updateStreak() {
+  const today = todayString();
+
+  const completedToday = data.tasks.some(
+    task => task.completed
+  );
+
+  if (!completedToday) return;
+
+  if (data.lastCompletedDate === today) return;
+
+  if (data.lastCompletedDate) {
+    const last = new Date(data.lastCompletedDate + "T00:00:00");
+    const current = new Date(today + "T00:00:00");
+    const difference = Math.round(
+      (current - last) / (1000 * 60 * 60 * 24)
+    );
+
+    if (difference === 1) {
+      data.streak++;
+    } else if (difference > 1) {
+      data.streak = 1;
+    }
+  } else {
+    data.streak = 1;
+  }
+
+  data.lastCompletedDate = today;
+}
+
+function buyItem(id) {
+  const item = shopItems.find(i => i.id === id);
+  if (!item) return;
+
+  if (data.owned.includes(id)) {
+    alert("このアイテムはもう持っているよ！");
+    return;
+  }
+
+  if (data.coins < item.price) {
+    alert("コインが足りないよ！");
+    return;
+  }
+
+  data.coins -= item.price;
+  data.owned.push(id);
+
+  saveData();
+  render();
+}
+
+function renderTasks() {
+  const list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  if (data.tasks.length === 0) {
+    list.innerHTML = '<div class="empty">まだタスクがないよ。最初のタスクを追加してみよう！</div>';
+  }
+
+  data.tasks.forEach(task => {
+    const item = document.createElement("div");
+    item.className = "task" + (task.completed ? " done" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.completed;
+    checkbox.addEventListener("change", () => toggleTask(task.id));
+
+    const info = document.createElement("div");
+    info.className = "task-info";
+
+    const name = document.createElement("div");
+    name.className = "task-name";
+    name.textContent = task.name;
+
+    const meta = document.createElement("div");
+    meta.className = "task-meta";
+
+    const details = [];
+    if (task.date) details.push("📅 " + task.date);
+    if (task.place) details.push("📍 " + task.place);
+    meta.textContent = details.join("　");
+
+    info.appendChild(name);
+    if (details.length > 0) info.appendChild(meta);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-btn";
+    deleteButton.textContent = "削除";
+    deleteButton.addEventListener("click", () => deleteTask(task.id));
+
+    item.appendChild(checkbox);
+    item.appendChild(info);
+    item.appendChild(deleteButton);
+
+    list.appendChild(item);
+  });
+}
+
+function renderStats() {
+  const total = data.tasks.length;
+  const done = data.tasks.filter(t => t.completed).length;
+  const percent = total === 0 ? 0 : Math.round(done / total * 100);
+
+  document.getElementById("totalCount").textContent = total;
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("percentCount").textContent = percent + "%";
+  document.getElementById("progressText").textContent = percent + "%";
+  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("streakCount").textContent = data.streak;
+}
+
+function renderGarden() {
+  document.getElementById("levelText").textContent = data.level;
+  document.getElementById("coinText").textContent = data.coins;
+
+  const requiredXP = data.level * 50;
+  const percent = Math.min(100, data.xp / requiredXP * 100);
+
+  document.getElementById("xpFill").style.width = percent + "%";
+
+  const garden = document.getElementById("gardenItems");
+  garden.innerHTML = "";
+
+  data.owned.forEach(id => {
+    const item = shopItems.find(i => i.id === id);
+    if (!item) return;
+
+    const element = document.createElement("span");
+    element.className = "garden-item";
+    element.textContent = item.emoji;
+    garden.appendChild(element);
+  });
+
+  if (data.owned.length === 0) {
+    const message = document.createElement("div");
+    message.style.color = "#789b78";
+    message.style.fontSize = "13px";
+    message.style.alignSelf = "center";
+    message.textContent = "ここにアイテムが増えていくよ 🌱";
+    garden.appendChild(message);
+  }
+}
+
+function renderShop() {
+  const shop = document.getElementById("shop");
+  shop.innerHTML = "";
+
+  shopItems.forEach(item => {
+    const owned = data.owned.includes(item.id);
+
+    const card = document.createElement("div");
+    card.className = "shop-item";
+
+    const emoji = document.createElement("span");
+    emoji.className = "shop-emoji";
+    emoji.textContent = item.emoji;
+
+    const name = document.createElement("div");
+    name.className = "shop-name";
+    name.textContent = item.name;
+
+    const price = document.createElement("div");
+    price.className = "shop-price";
+    price.textContent = owned ? "購入済み" : `🪙 ${item.price}`;
+
+    const button = document.createElement("button");
+    button.textContent = owned ? "購入済み" : "購入";
+    button.disabled = owned || data.coins < item.price;
+    button.addEventListener("click", () => buyItem(item.id));
+
+    card.appendChild(emoji);
+    card.appendChild(name);
+    card.appendChild(price);
+    card.appendChild(button);
+
+    shop.appendChild(card);
+  });
+}
+
+function renderCollection() {
+  const collection = document.getElementById("collection");
+  collection.innerHTML = "";
+
+  if (data.owned.length === 0) {
+    collection.innerHTML =
+      '<span class="collection-empty">まだアイテムがないよ。ショップで購入してみよう！</span>';
+    return;
+  }
+
+  data.owned.forEach(id => {
+    const item = shopItems.find(i => i.id === id);
+    if (!item) return;
+
+    const element = document.createElement("div");
+    element.className = "collection-item";
+    element.textContent = item.emoji + " " + item.name;
+    collection.appendChild(element);
+  });
+}
+
+function render() {
+  renderTasks();
+  renderStats();
+  renderGarden();
+  renderShop();
+  renderCollection();
+}
+
+document.getElementById("taskInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") addTask();
+});
+
+render();
+</script>
+
+</body>
+</html>
